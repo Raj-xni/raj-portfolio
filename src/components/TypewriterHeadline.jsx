@@ -56,14 +56,14 @@ export default function TypewriterHeadline({ start }) {
   // Reserve final layout space from the start so nothing reflows as text types in.
   return (
     <h1
-      className="font-pixel text-3xl leading-tight text-white sm:text-5xl"
+      className="font-pixel text-[32px] leading-normal text-white sm:text-[49px]"
       aria-label={`${LINE_1} ${LINE_2}`}
     >
       <span aria-hidden="true" className="block min-h-[1.2em]">
         {typed1}
         {start && cursorLine === 1 && !done && <BlinkingCursor />}
       </span>
-      <span aria-hidden="true" className="mt-2 block min-h-[1.2em]">
+      <span aria-hidden="true" className="mt-[15px] block min-h-[1.2em]">
         {typed2}
         {start && cursorLine === 2 && <BlinkingCursor />}
       </span>

@@ -4,9 +4,9 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="mx-auto max-w-[1278px] border-t border-white/10 px-6 py-24 sm:px-10"
+      className="mx-auto max-w-[1278px] border-t border-divider/20 px-6 py-24 sm:px-10"
     >
-      <h2 className="font-pixel text-3xl text-white">Projects.</h2>
+      <h2 className="font-pixel text-[31px] text-white">Projects.</h2>
 
       <div className="mt-16 flex flex-col gap-24">
         <ProjectCard number="01" reverse={false} />
@@ -14,7 +14,7 @@ export default function Projects() {
         <ProjectCard number="03" reverse={false} />
       </div>
 
-      <p className="mt-16 text-center font-pixel text-lg text-white/60">
+      <p className="mt-16 text-center font-pixel text-[25px] text-white">
         More projects on the way.
       </p>
     </section>

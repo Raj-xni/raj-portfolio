@@ -6,14 +6,18 @@ export default {
       colors: {
         bg: '#0a0a0a',
         panel: '#141414',
-        pill: '#1a1a1a',
+        pill: '#2a2a2a',
+        divider: '#d9d9d9',
+        placeholder: '#dcdcdc',
       },
       fontFamily: {
         pixel: ['"Bitcount Grid Single"', 'monospace'],
+        logo: ['Audiowide', 'monospace'],
         body: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
       },
       borderRadius: {
         card: '16px',
+        pcard: '44px',
       },
     },
   },

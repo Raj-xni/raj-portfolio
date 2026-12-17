@@ -106,16 +106,16 @@ export default function IntroLoader({ onComplete }) {
             transition={{ layout: { duration: 0.75, ease: EASE } }}
             className={
               isNav
-                ? 'fixed left-0 right-0 top-0 z-50 mx-4 mt-4 flex h-[72px] items-center justify-between rounded-full bg-pill px-6 sm:mx-8 sm:px-8'
-                : 'absolute left-1/2 top-1/2 flex w-fit -translate-x-1/2 -translate-y-1/2 items-center rounded-full bg-pill px-10 py-6'
+                ? 'fixed left-0 right-0 top-0 z-50 mx-4 mt-4 flex items-center justify-between rounded-[33px] bg-pill px-6 py-4 sm:mx-8'
+                : 'absolute left-1/2 top-1/2 flex w-fit -translate-x-1/2 -translate-y-1/2 items-center rounded-[33px] bg-pill px-10 py-6'
             }
           >
             <motion.span
               layout
               className={
                 isNav
-                  ? 'font-pixel text-xl tracking-wide text-white sm:text-2xl'
-                  : 'font-pixel text-4xl tracking-wide text-white sm:text-6xl'
+                  ? 'font-logo text-xl text-white sm:text-[31px]'
+                  : 'font-logo text-4xl text-white sm:text-6xl'
               }
             >
               RAJ SAHANI
@@ -133,7 +133,7 @@ export default function IntroLoader({ onComplete }) {
                   {NAV_LINKS.map((link) => (
                     <span
                       key={link}
-                      className="font-pixel text-base text-white/90"
+                      className="font-pixel text-[20px] text-white"
                     >
                       {link}
                     </span>
