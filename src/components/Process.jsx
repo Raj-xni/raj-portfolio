@@ -26,29 +26,50 @@ export default function Process() {
     <section className="mx-auto max-w-[1278px] border-t border-divider/20 px-6 py-24 sm:px-10">
       <h2 className="font-pixel text-[31px] text-white">My Process.</h2>
 
-      <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-[1fr_553fr]">
-        {/* Single straight vertical connector between step numbers — matches
-            the Figma's thin vertical line segments, left-aligned, no zigzag. */}
-        <div className="relative flex flex-col gap-10 pl-10">
+      {/*
+        Figma's widest step row (Frame 35, 103:13) is 638px; the gear
+        illustration (image 5, 94:117) is 553px — `638fr_553fr` reproduces
+        that ratio. A plain `1fr_553fr` (a stray leftover from an earlier
+        edit) instead gave the text column just 1/554th of the row's
+        width, squeezing every line of step copy down to a handful of
+        characters — the "process section looks completely different" bug.
+      */}
+      <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-[638fr_553fr]">
+        {/*
+          Figma (103:12/11/13): each step is its own frame, number + title
+          column at a 5px gap, the connecting line drawn in two ~126px
+          segments between consecutive step numbers — reproduced here as
+          one continuous line, inset to start/end just past each number.
+          The steps themselves sit ~100-108px apart (Frame34 -> Frame33 ->
+          Frame35 y-deltas), not the ~40px of a plain gap-10 — that
+          compressed spacing was the "process section looks completely
+          different" bug.
+        */}
+        <div className="relative flex flex-col gap-24 pl-10">
           <span
             aria-hidden="true"
-            className="absolute bottom-10 left-[7px] top-10 w-px bg-white/30"
+            className="absolute bottom-12 left-[7px] top-12 w-px bg-white/30"
           />
           {STEPS.map((step, i) => (
             <motion.div
               key={step.n}
+              className="flex items-start gap-[5px]"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.5, delay: i * 0.05, ease: EASE }}
             >
-              <div className="flex items-baseline gap-3">
-                <span className="font-pixel text-[31px] text-white">{step.n}</span>
-                <h3 className="font-pixel text-[25px] text-white">{step.title}</h3>
+              <span className="font-pixel text-[31px] leading-none text-white">
+                {step.n}
+              </span>
+              <div className="flex flex-col gap-[18px]">
+                <h3 className="font-pixel text-[25px] leading-none text-white">
+                  {step.title}
+                </h3>
+                <p className="max-w-xl font-body text-[16px] leading-[1.28] tracking-[0.64px] text-white">
+                  {step.body}
+                </p>
               </div>
-              <p className="mt-2 max-w-xl font-body text-[16px] leading-[1.28] tracking-[0.64px] text-white">
-                {step.body}
-              </p>
             </motion.div>
           ))}
         </div>

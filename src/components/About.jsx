@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import LensParagraph from './LensParagraph.jsx';
+import { GLASS_SHADOW, GLASS_BLUR, ABOUT_CARD_GRADIENT } from '../lib/styles.js';
 
 const BIO_PARAGRAPHS = [
   "I'm Raj, a UI/UX designer based in Karnataka, India. I'm currently working through the Google UX Design Professional Certificate.",
@@ -18,22 +19,24 @@ export default function About() {
       <h2 className="font-pixel text-[31px] text-white">About me.</h2>
 
       <div className="mt-16 grid grid-cols-1 items-start gap-10 md:grid-cols-[405fr_765fr]">
-        {/* Matches the Figma exactly: this is a placeholder card (gradient +
-            border), not a photo yet — with the wordmark as a label at the
-            bottom, same as the design file. Swap in a real portrait whenever
-            you add one to Figma. */}
+        {/*
+          Figma (103:15): an EMPTY placeholder card — border #dcdcdc (full
+          opacity, not the ~70% used on the project cards), 405x356,
+          44px radius — with just the wordmark centered near the bottom
+          (pt-[303px] pb-[19px] pushes it down, justify-center keeps it
+          centered horizontally). Not a photo.
+        */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease: EASE }}
-          className="relative flex h-[356px] w-full max-w-[405px] items-end rounded-pcard border border-placeholder p-10"
-          style={{
-            backgroundImage:
-              'linear-gradient(-0.75deg, rgb(13,13,13) 1%, rgba(142,142,142,0) 133%)',
-          }}
+          className={`flex h-[356px] w-full max-w-[405px] items-center justify-center rounded-pcard border border-placeholder pb-[19px] pl-[87px] pr-[27px] pt-[303px] ${GLASS_BLUR} ${GLASS_SHADOW}`}
+          style={{ backgroundImage: ABOUT_CARD_GRADIENT }}
         >
-          <span className="font-logo text-[31px] text-white">RAJ SAHANI</span>
+          <span className="whitespace-nowrap font-logo text-[31px] text-white">
+            RAJ SAHANI
+          </span>
         </motion.div>
 
         {/* The interactive lens effect sits over the bio. The full text is

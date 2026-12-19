@@ -238,9 +238,13 @@ export default function LensParagraph({
           totalW += w.w * w.scale;
           if (idx < ln.ws.length - 1) totalW += spaceW;
         });
-        const maxWv = W * maxWidthRatio;
-        let x = (maxWv - totalW) / 2;
-        if (x < -40) x = -40;
+        // Figma's bio paragraph (103:17 / 94:81) is left-aligned, not
+        // centered, so each line grows rightward from its natural left
+        // edge as nearby words magnify under the lens — it never
+        // re-centers itself. (totalW is still computed above since it's
+        // reused by nothing else here, but kept for clarity/debugging.)
+        void totalW;
+        let x = 0;
 
         ln.ws.forEach((w) => {
           const idx = wordMeta.indexOf(w);

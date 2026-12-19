@@ -21,3 +21,14 @@ body.intro-lock {
 ::selection {
   background: rgba(255, 255, 255, 0.15);
 }
+
+/* Figma sets every Bitcount Grid Single text layer's variable-font axes
+   to CRSV 0 / ELSH 0 / ELXP 0 (cursive/elastic-shape/elastic-expand off —
+   the font's plain "grid" look). Applied once here rather than repeating
+   the inline style on every .font-pixel usage across components. */
+.font-pixel {
+  font-variation-settings:
+    'CRSV' 0,
+    'ELSH' 0,
+    'ELXP' 0;
+}

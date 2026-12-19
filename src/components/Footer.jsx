@@ -1,5 +1,5 @@
 import { LinkedInIcon, MailIcon, XIcon } from './icons.jsx';
-import textureDots from '../assets/texture-dots.png';
+import footerSaturn from '../assets/footer-saturn.png';
 
 const LINKS = ['About', 'Projects', 'Resume'];
 
@@ -9,40 +9,49 @@ export default function Footer() {
       id="contact-me"
       className="relative overflow-hidden border-t border-divider/20 px-6 py-24 sm:px-10"
     >
+      {/*
+        Figma "image 2" (94:3): a halftone ring/"saturn" graphic sitting
+        behind the whole footer, ~969x602, bleeding past the right edge of
+        the page. The asset here is captured already composited at its
+        design opacity (8%), so it's placed at natural pixel values with
+        no extra CSS opacity on top of that.
+      */}
       <img
-        src={textureDots}
+        src={footerSaturn}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 bottom-0 w-[480px] opacity-[0.08]"
+        className="pointer-events-none absolute -right-16 top-1/2 w-[640px] max-w-none -translate-y-1/2 sm:-right-24 sm:w-[820px] md:-right-10 md:w-[969px]"
       />
 
-      <div className="relative mx-auto flex max-w-[1278px] flex-col items-center gap-10 text-center">
+      <div className="relative mx-auto flex max-w-[1278px] flex-col items-center gap-[35px] text-center">
         <span className="self-start font-logo text-[31px] text-white">RAJ SAHANI</span>
 
         <h2 className="font-pixel text-[56px] leading-none text-white sm:text-[90px] md:text-[119px]">
           LET'S TALK
         </h2>
 
-        <a
-          href="mailto:hello@example.com"
-          className="rounded-2xl border border-white px-6 py-4 font-body text-[16px] tracking-[0.64px] text-white transition-colors hover:bg-white hover:text-black"
-        >
-          Open gmail
-        </a>
+        <div className="flex flex-col items-center gap-7">
+          <a
+            href="mailto:hello@example.com"
+            className="rounded-2xl border border-white px-6 py-4 font-body text-[20px] text-white transition-colors hover:bg-white hover:text-black"
+          >
+            Open gmail
+          </a>
 
-        <nav className="flex flex-wrap items-center gap-8">
-          {LINKS.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className="font-pixel text-[26px] font-medium text-white hover:text-white/80"
-            >
-              {link}
-            </a>
-          ))}
-        </nav>
+          <nav className="flex flex-wrap items-center justify-center gap-8">
+            {LINKS.map((link) => (
+              <a
+                key={link}
+                href={`#${link.toLowerCase()}`}
+                className="font-pixel text-[26px] font-medium text-white hover:text-white/80"
+              >
+                {link}
+              </a>
+            ))}
+          </nav>
+        </div>
 
-        <div className="flex items-center gap-8">
+        <div className="mt-6 flex items-center gap-8">
           <a href="#" aria-label="LinkedIn" className="text-white hover:text-white/80">
             <LinkedInIcon className="h-[35px] w-[35px]" />
           </a>

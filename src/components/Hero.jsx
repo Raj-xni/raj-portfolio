@@ -21,24 +21,35 @@ export default function Hero({ start }) {
   return (
     <section
       id="hero"
-      className="mx-auto flex max-w-[1278px] flex-col gap-16 px-6 pb-24 pt-[168px] sm:px-10"
+      className="relative mx-auto max-w-[1278px] px-6 pb-24 pt-[186px] sm:px-10 lg:overflow-visible"
     >
-      <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[858fr_608fr]">
-        <div className="flex flex-col gap-20">
+      <div className="flex flex-col items-start gap-10 lg:w-[858px]">
+        {/*
+          container-type:inline-size turns this column into the reference
+          frame for the headline's cqw-based font-size (see
+          TypewriterHeadline.jsx) — the Figma file is a fixed 1278px-wide
+          desktop frame where the hero title (49px, Bitcount Grid Single —
+          a wide "grid" font) fits its 858px column in exactly two lines.
+          A naive responsive breakpoint scale re-wrapped that into four
+          lines on narrower viewports; scaling the font to this column's
+          *actual* rendered width keeps it to exactly two lines at any
+          size, matching Figma 1:1 once the column reaches 858px.
+        */}
+        <div className="flex w-full flex-col gap-20 [container-type:inline-size]">
           <div className="flex flex-col gap-16">
             <div className="flex flex-col gap-12">
-            <TypewriterHeadline start={start} />
-            <motion.p
-              className="max-w-[624px] font-body text-[16px] leading-[1.28] tracking-[0.64px] text-white"
-              custom={0}
-              initial="hidden"
-              animate={start ? 'visible' : 'hidden'}
-              variants={restVariants}
-            >
-              I care about the small details that make an interface feel
-              effortless. Currently looking for a UI/UX internship where I
-              can learn fast and build things people love.
-            </motion.p>
+              <TypewriterHeadline start={start} />
+              <motion.p
+                className="max-w-[624px] font-body text-[16px] leading-[1.28] tracking-[0.64px] text-white"
+                custom={0}
+                initial="hidden"
+                animate={start ? 'visible' : 'hidden'}
+                variants={restVariants}
+              >
+                I care about the small details that make an interface feel
+                effortless. Currently looking for a UI/UX internship where I
+                can learn fast and build things people love.
+              </motion.p>
             </div>
 
             <motion.div
@@ -82,20 +93,27 @@ export default function Hero({ start }) {
             </a>
           </motion.div>
         </div>
-
-        <motion.div
-          className="order-first md:order-none md:-mb-8 md:-mr-16"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: start ? 0.89 : 0 }}
-          transition={{ delay: 0.3, duration: 0.6, ease: EASE }}
-        >
-          <img
-            src={heroPortrait}
-            alt="Halftone-style portrait illustration of Raj Sahani"
-            className="w-full"
-          />
-        </motion.div>
       </div>
+
+      {/*
+        Figma positions this as an absolutely-placed element (94:60) that
+        bleeds off the right edge of the 1278px frame: bottom:-27px,
+        right:-82px, 608x501, natural (unrounded) corners. Below the
+        breakpoint where that stops making layout sense, it drops into
+        normal flow instead so it doesn't get clipped off-screen.
+      */}
+      <motion.div
+        className="mt-10 w-full max-w-[608px] lg:absolute lg:bottom-[-27px] lg:right-[-82px] lg:mt-0 lg:w-[608px] lg:max-w-none"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: start ? 1 : 0 }}
+        transition={{ delay: 0.3, duration: 0.6, ease: EASE }}
+      >
+        <img
+          src={heroPortrait}
+          alt="Halftone-style portrait illustration of Raj Sahani"
+          className="w-full"
+        />
+      </motion.div>
     </section>
   );
 }

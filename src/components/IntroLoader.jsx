@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { GLASS_SHADOW, GLASS_BLUR } from '../lib/styles.js';
 
 const NAV_LINKS = ['About', 'Projects', 'Resume', 'Contact me'];
+// Same glass fill in every phase (loading pill AND final nav) so the only
+// thing `layout` has to interpolate is position/size/radius — a smooth,
+// continuous morph instead of a background snapping mid-animation.
+const GLASS_FILL = `border border-[#404040]/50 bg-white/10 ${GLASS_BLUR} ${GLASS_SHADOW}`;
 const LOADING_MS = 1800;
 const DOT_COUNT = 16;
 const EASE = [0.22, 1, 0.36, 1];
@@ -106,8 +111,8 @@ export default function IntroLoader({ onComplete }) {
             transition={{ layout: { duration: 0.75, ease: EASE } }}
             className={
               isNav
-                ? 'fixed left-0 right-0 top-0 z-50 mx-4 mt-4 flex items-center justify-between rounded-[33px] bg-pill px-6 py-4 sm:mx-8'
-                : 'absolute left-1/2 top-1/2 flex w-fit -translate-x-1/2 -translate-y-1/2 items-center rounded-[33px] bg-pill px-10 py-6'
+                ? `fixed left-0 right-0 top-0 z-50 mx-4 mt-4 flex items-center justify-between rounded-nav px-6 py-4 sm:mx-8 ${GLASS_FILL}`
+                : `absolute left-1/2 top-1/2 flex w-fit -translate-x-1/2 -translate-y-1/2 items-center rounded-nav px-10 py-6 ${GLASS_FILL}`
             }
           >
             <motion.span
