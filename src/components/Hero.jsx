@@ -21,7 +21,7 @@ export default function Hero({ start }) {
   return (
     <section
       id="hero"
-      className="relative mx-auto max-w-[1278px] px-6 pb-24 pt-[186px] sm:px-10 lg:overflow-visible"
+      className="relative mx-auto max-w-[1278px] px-6 pb-24 pt-[186px] sm:px-10 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-visible lg:pb-0 lg:pt-0"
     >
       <div className="flex flex-col items-start gap-10 lg:w-[858px]">
         {/*
@@ -101,9 +101,16 @@ export default function Hero({ start }) {
         right:-82px, 608x501, natural (unrounded) corners. Below the
         breakpoint where that stops making layout sense, it drops into
         normal flow instead so it doesn't get clipped off-screen.
+
+        The -27px bottom bleed assumed a frame taller than any viewport;
+        now that the hero section is sized to fit the screen in one view
+        (`lg:min-h-screen`), that same bleed pushes the portrait's bottom
+        edge past the fold, forcing a few pixels of scroll to see all of
+        it. Dropping it to bottom-0 keeps the right-edge bleed (still
+        matches Figma) while keeping the whole image on-screen.
       */}
       <motion.div
-        className="mt-10 w-full max-w-[608px] lg:absolute lg:bottom-[-27px] lg:right-[-82px] lg:mt-0 lg:w-[608px] lg:max-w-none"
+        className="mt-10 w-full max-w-[608px] lg:absolute lg:bottom-0 lg:right-[-82px] lg:mt-0 lg:w-[608px] lg:max-w-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: start ? 1 : 0 }}
         transition={{ delay: 0.3, duration: 0.6, ease: EASE }}
