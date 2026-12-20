@@ -14,26 +14,32 @@ export default function About() {
   return (
     // Full-bleed divider wrapper — see the comment in Projects.jsx.
     <section id="about" className="border-t border-divider/20">
-      <div className="mx-auto max-w-[1278px] px-6 py-24 sm:px-10">
-        <h2 className="font-pixel text-[31px] text-white">About me.</h2>
+      <div className="mx-auto max-w-[1278px] px-6 py-16 sm:px-10 sm:py-24">
+        <h2 className="font-pixel text-4xl text-white sm:text-[31px]">About me.</h2>
 
-        <div className="mt-16 grid grid-cols-1 items-start gap-10 md:grid-cols-[405fr_765fr]">
+        <div className="mt-10 grid grid-cols-1 items-start gap-8 sm:mt-16 sm:gap-10 md:grid-cols-[405fr_765fr]">
           {/*
             Figma (103:15): an EMPTY placeholder card — border #dcdcdc (full
             opacity, not the ~70% used on the project cards), 405x356,
             44px radius — with just the wordmark centered near the bottom
             (pt-[303px] pb-[19px] pushes it down, justify-center keeps it
             centered horizontally). Not a photo.
+
+            That bottom-weighted padding was tuned for the full 356px-tall
+            desktop card. Shrinking the card for mobile (so it doesn't
+            dominate the screen before any readable text) needs its own,
+            simpler centered padding instead of scaling those offsets down;
+            `sm:` and up restore the exact Figma card untouched.
           */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.6, ease: EASE }}
-            className={`flex h-[356px] w-full max-w-[405px] items-center justify-center rounded-pcard border border-placeholder pb-[19px] pl-[87px] pr-[27px] pt-[303px] ${GLASS_BLUR} ${GLASS_SHADOW}`}
+            className={`mx-auto flex h-[200px] w-full max-w-[280px] items-center justify-center rounded-pcard border border-placeholder p-6 sm:mx-0 sm:h-[356px] sm:max-w-[405px] sm:justify-center sm:pb-[19px] sm:pl-[87px] sm:pr-[27px] sm:pt-[303px] ${GLASS_BLUR} ${GLASS_SHADOW}`}
             style={{ backgroundImage: ABOUT_CARD_GRADIENT }}
           >
-            <span className="whitespace-nowrap font-logo text-[31px] text-white">
+            <span className="whitespace-nowrap font-logo text-xl text-white sm:text-[31px]">
               RAJ SAHANI
             </span>
           </motion.div>

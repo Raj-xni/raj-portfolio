@@ -7,16 +7,16 @@ export default function Projects() {
     // not the padded inner container below. Keeping it on the padded
     // container cut it short before the hero portrait's bleed/right edge.
     <section id="projects" className="border-t border-divider/20">
-      <div className="mx-auto max-w-[1278px] px-6 py-24 sm:px-10">
-        <h2 className="font-pixel text-[31px] text-white">Projects.</h2>
+      <div className="mx-auto max-w-[1278px] px-6 py-16 sm:px-10 sm:py-24">
+        <h2 className="font-pixel text-4xl text-white sm:text-[31px]">Projects.</h2>
 
-        <div className="mt-16 flex flex-col gap-24 md:gap-36">
+        <div className="mt-10 flex flex-col gap-16 sm:mt-16 sm:gap-24 md:gap-36">
           <ProjectCard number="01" reverse={false} />
           <ProjectCard number="02" reverse={true} />
           <ProjectCard number="03" reverse={false} />
         </div>
 
-        <p className="mt-24 text-center font-pixel text-[25px] text-white md:mt-32">
+        <p className="mt-14 text-center font-pixel text-xl text-white sm:mt-24 sm:text-[25px] md:mt-32">
           More projects on the way.
         </p>
       </div>

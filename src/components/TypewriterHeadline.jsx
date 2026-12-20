@@ -21,7 +21,11 @@ const LINE_PAUSE_MS = 250;
 // (~15-16px around 320-375px wide), or it overrides the proportional
 // value and the (now too-large-for-its-column) text overflows/clips at
 // the viewport edge instead of shrinking to fit.
-const FONT_SIZE = 'clamp(14px, 5.711cqw, 49px)';
+//
+// (Below `lg` this formula no longer applies at all — see the
+// `.hero-heading` class in index.css, which swaps in a mobile-appropriate
+// size instead, since this proportional-fit trick only makes sense once
+// there's a wide enough column for two unbroken lines to look right.)
 
 /**
  * Types LINE_1 then LINE_2 out character by character. Starts only once
@@ -53,6 +57,12 @@ const FONT_SIZE = 'clamp(14px, 5.711cqw, 49px)';
  * a browser tiled-rendering bug where the image's paint was clobbering
  * already-rendered text in a shared raster tile. Isolating the text onto
  * its own layer stops the two from ever sharing a tile.
+ *
+ * Font-size lives in the `.hero-heading` CSS class (index.css), not an
+ * inline style here — see that rule for why mobile/tablet and desktop need
+ * genuinely different formulas. `leading-snug lg:leading-none` matches:
+ * wrapped mobile lines need real line-height, the desktop single-row-per-
+ * line layout doesn't.
  */
 export default function TypewriterHeadline({ start }) {
   const [count1, setCount1] = useState(0);
@@ -97,8 +107,7 @@ export default function TypewriterHeadline({ start }) {
   // Reserve final layout space from the start so nothing reflows as text types in.
   return (
     <h1
-      className="relative z-10 font-pixel leading-none text-white"
-      style={{ fontSize: FONT_SIZE }}
+      className="hero-heading relative z-10 font-pixel leading-snug text-white lg:leading-none"
       aria-label={`${LINE_1} ${LINE_2}`}
     >
       <TypeLine
@@ -110,7 +119,7 @@ export default function TypewriterHeadline({ start }) {
         text={LINE_2}
         typedCount={start ? count2 : 0}
         showCursor={start && cursorLine === 2 && !done}
-        className="mt-[15px]"
+        className="mt-2 lg:mt-[15px]"
       />
     </h1>
   );
@@ -120,12 +129,14 @@ function TypeLine({ text, typedCount, showCursor, className = '' }) {
   // Every character is in the DOM and shaped from the very first paint;
   // "typing" only ever flips an already-rendered glyph's opacity, never
   // creates/removes/mutates text nodes.
+  //
+  // `whitespace-normal lg:whitespace-pre`: below `lg` this line is allowed
+  // to wrap across a couple of rows (see `.hero-heading` in index.css for
+  // why mobile needs a larger, non-proportional font-size that no longer
+  // guarantees a single-row fit). At `lg` and up it reverts to `pre` — no
+  // wrapping — which is what the desktop cqw-proportional sizing relies on.
   return (
-    <span
-      aria-hidden="true"
-      className={`block min-h-[1em] ${className}`}
-      style={{ whiteSpace: 'pre' }}
-    >
+    <span aria-hidden="true" className={`block min-h-[1em] whitespace-normal lg:whitespace-pre ${className}`}>
       {[...text].map((ch, i) => (
         <span key={i} style={{ opacity: i < typedCount ? 1 : 0 }}>
           {ch}

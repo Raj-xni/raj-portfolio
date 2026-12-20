@@ -25,8 +25,8 @@ export default function Process() {
   return (
     // Full-bleed divider wrapper — see the comment in Projects.jsx.
     <section className="border-t border-divider/20">
-      <div className="mx-auto max-w-[1278px] px-6 py-24 sm:px-10">
-        <h2 className="font-pixel text-[31px] text-white">My Process.</h2>
+      <div className="mx-auto max-w-[1278px] px-6 py-16 sm:px-10 sm:py-24">
+        <h2 className="font-pixel text-4xl text-white sm:text-[31px]">My Process.</h2>
 
         {/*
           Figma's widest step row (Frame 35, 103:13) is 638px; the gear
@@ -36,7 +36,7 @@ export default function Process() {
           width, squeezing every line of step copy down to a handful of
           characters — the "process section looks completely different" bug.
         */}
-        <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-[638fr_553fr]">
+        <div className="mt-10 grid grid-cols-1 gap-12 sm:mt-16 md:grid-cols-[638fr_553fr]">
           {/*
             Figma (103:12/11/13): each step is its own frame, number + title
             column at a 5px gap, the connecting line drawn in two ~126px
@@ -47,10 +47,10 @@ export default function Process() {
             compressed spacing was the "process section looks completely
             different" bug.
           */}
-          <div className="relative flex flex-col gap-24 pl-10">
+          <div className="relative flex flex-col gap-16 pl-8 sm:gap-24 sm:pl-10">
             <span
               aria-hidden="true"
-              className="absolute bottom-12 left-[7px] top-12 w-px bg-white/30"
+              className="absolute bottom-12 left-[5px] top-12 w-px bg-white/30 sm:left-[7px]"
             />
             {STEPS.map((step, i) => (
               <motion.div
@@ -61,11 +61,11 @@ export default function Process() {
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.5, delay: i * 0.05, ease: EASE }}
               >
-                <span className="font-pixel text-[31px] leading-none text-white">
+                <span className="font-pixel text-2xl leading-none text-white sm:text-[31px]">
                   {step.n}
                 </span>
-                <div className="flex flex-col gap-[18px]">
-                  <h3 className="font-pixel text-[25px] leading-none text-white">
+                <div className="flex flex-col gap-3 sm:gap-[18px]">
+                  <h3 className="font-pixel text-xl leading-none text-white sm:text-[25px]">
                     {step.title}
                   </h3>
                   <p className="max-w-xl font-body text-[16px] leading-[1.28] tracking-[0.64px] text-white">

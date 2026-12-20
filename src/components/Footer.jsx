@@ -37,20 +37,20 @@ export default function Footer() {
           LET'S TALK
         </h2>
 
-        <div className="flex flex-col items-center gap-7">
+        <div className="flex flex-col items-center gap-5 sm:gap-7">
           <a
             href="mailto:hello@example.com"
-            className="rounded-2xl border border-white px-6 py-4 font-body text-[20px] text-white transition-colors hover:bg-white hover:text-black"
+            className="rounded-xl border border-white px-5 py-3 font-body text-base text-white transition-colors hover:bg-white hover:text-black sm:rounded-2xl sm:px-6 sm:py-4 sm:text-[20px]"
           >
             Open gmail
           </a>
 
-          <nav className="flex flex-wrap items-center justify-center gap-8">
+          <nav className="flex flex-wrap items-center justify-center gap-5 sm:gap-8">
             {LINKS.map((link) => (
               <a
                 key={link}
                 href={`#${link.toLowerCase()}`}
-                className="font-pixel text-[26px] font-medium text-white hover:text-white/80"
+                className="font-pixel text-lg font-medium text-white hover:text-white/80 sm:text-[26px]"
               >
                 {link}
               </a>

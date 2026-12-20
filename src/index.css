@@ -45,3 +45,32 @@ body.intro-lock {
 ::selection {
   background: rgba(255, 255, 255, 0.15);
 }
+
+/*
+ * Hero headline font-size. Mobile/tablet (<1024px, Tailwind's `lg`) and
+ * desktop use two completely different sizing strategies, so this lives in
+ * CSS instead of a JS-computed inline style:
+ *
+ * - Desktop (>=1024px): the exact clamp(14px, 5.711cqw, 49px) formula from
+ *   the original Figma-matching implementation — DO NOT CHANGE. It relies
+ *   on the hero text column's container-query width (see Hero.jsx) to keep
+ *   both lines of the headline to exactly one row each, matching Figma's
+ *   858px-column reference 1:1.
+ * - Mobile/tablet (<1024px): that formula bottoms out around 15-19px on
+ *   real phone widths, which reads as *smaller* than the 16px body copy
+ *   right below it once you account for Bitcount Grid Single's thin,
+ *   widely-spaced dot-matrix strokes. Below `lg`, TypeLine also switches to
+ *   `whitespace-normal` (see TypewriterHeadline.jsx) so each logical line
+ *   can wrap across a couple of rows instead of needing to fit on one —
+ *   freeing this up to be a normal, legibly-sized mobile headline instead
+ *   of being squeezed to whatever fits on a single unbroken line.
+ */
+.hero-heading {
+  font-size: clamp(26px, 8.2vw, 34px);
+}
+
+@media (min-width: 1024px) {
+  .hero-heading {
+    font-size: clamp(14px, 5.711cqw, 49px);
+  }
+}

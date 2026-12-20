@@ -24,26 +24,32 @@ export default function ProjectCard({ number, reverse = false }) {
       transition={{ duration: 0.6, ease: EASE }}
     >
       <div
-        className={`flex flex-col items-center gap-10 sm:flex-row md:gap-[32px] ${
+        className={`flex w-full flex-col items-center gap-6 sm:flex-row sm:gap-10 md:gap-[32px] ${
           reverse ? 'md:flex-row-reverse' : ''
         }`}
       >
+        {/*
+          Fixed 296x307 (the Figma size) reads as a huge, heavy empty block
+          on a narrow phone screen — shrinking it below `sm` keeps it a
+          supporting visual instead of the first thing that fills the
+          screen. `sm:` and up restore the exact original Figma size.
+        */}
         <div
-          className={`h-[307px] w-[296px] shrink-0 rounded-pcard border border-[#dcdcdc]/70 ${GLASS_BLUR} ${GLASS_SHADOW}`}
+          className={`h-[220px] w-[220px] shrink-0 rounded-pcard border border-[#dcdcdc]/70 sm:h-[307px] sm:w-[296px] ${GLASS_BLUR} ${GLASS_SHADOW}`}
           style={{ backgroundImage: CARD_GRADIENT }}
         />
 
-        <div className="flex max-w-[692px] flex-col gap-5">
-          <h3 className="font-pixel text-[20px] text-white">Trail Ready</h3>
+        <div className="flex w-full max-w-[692px] flex-col gap-4 text-center sm:gap-5 sm:text-left">
+          <h3 className="font-pixel text-2xl text-white sm:text-[20px]">Trail Ready</h3>
           <p className="font-body text-[16px] leading-[1.28] tracking-[0.64px] text-white">
             A camping gear e-commerce app built around two user types: curious
             beginners and seasoned outdoor regulars.
           </p>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap justify-center gap-3 sm:justify-start sm:gap-4">
             {TAGS.map((tag) => (
               <span
                 key={tag}
-                className="rounded-[33px] border border-white px-4 py-2 font-body text-[13px] text-white"
+                className="rounded-[33px] border border-white px-3 py-1.5 font-body text-xs text-white sm:px-4 sm:py-2 sm:text-[13px]"
               >
                 {tag}
               </span>
@@ -51,7 +57,7 @@ export default function ProjectCard({ number, reverse = false }) {
           </div>
           <a
             href="#"
-            className="mt-2 w-fit rounded-2xl border border-white px-6 py-4 font-body text-[16px] tracking-[0.64px] text-white transition-colors hover:bg-white hover:text-black"
+            className="mt-2 w-fit self-center rounded-xl border border-white px-5 py-3 font-body text-sm tracking-[0.64px] text-white transition-colors hover:bg-white hover:text-black sm:self-auto sm:rounded-2xl sm:px-6 sm:py-4 sm:text-[16px]"
           >
             View case study
           </a>

@@ -21,7 +21,7 @@ export default function Hero({ start }) {
   return (
     <section
       id="hero"
-      className="relative mx-auto max-w-[1278px] px-6 pb-24 pt-[186px] sm:px-10 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-visible lg:pb-0 lg:pt-0"
+      className="relative mx-auto max-w-[1278px] px-6 pb-16 pt-32 sm:pb-24 sm:pt-[186px] sm:px-10 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-visible lg:pb-0 lg:pt-0"
     >
       <div className="flex flex-col items-start gap-10 lg:w-[858px]">
         {/*
@@ -61,16 +61,16 @@ export default function Hero({ start }) {
             >
               <a
                 href="#projects"
-                className="rounded-2xl border border-white px-6 py-4 font-body text-[16px] tracking-[0.64px] text-white transition-colors hover:bg-white hover:text-black"
+                className="rounded-xl border border-white px-5 py-3 font-body text-sm tracking-[0.64px] text-white transition-colors hover:bg-white hover:text-black sm:rounded-2xl sm:px-6 sm:py-4 sm:text-[16px]"
               >
                 View Projects
               </a>
               <a
                 href="mailto:hello@example.com"
-                className="flex items-center gap-4 font-body text-[16px] tracking-[0.64px] text-white"
+                className="flex items-center gap-4 font-body text-sm tracking-[0.64px] text-white sm:text-[16px]"
               >
                 Let's Talk
-                <ArrowUpRightIcon className="h-6 w-6" />
+                <ArrowUpRightIcon className="h-5 w-5 sm:h-6 sm:w-6" />
               </a>
             </motion.div>
           </div>
@@ -108,9 +108,17 @@ export default function Hero({ start }) {
         edge past the fold, forcing a few pixels of scroll to see all of
         it. Dropping it to bottom-0 keeps the right-edge bleed (still
         matches Figma) while keeping the whole image on-screen.
+
+        Below `sm`, the image was rendered at the full content-column
+        width (edge-to-edge against the page padding) — on a phone that
+        makes it the single largest, heaviest element on the screen.
+        Sizing it to a smaller, centered portion of the column instead
+        keeps it a supporting illustration rather than the dominant
+        shape, which also shortens the page before you reach "Projects."
+        `sm:` and up restore the original full-width sizing untouched.
       */}
       <motion.div
-        className="mt-10 w-full max-w-[608px] lg:absolute lg:bottom-0 lg:right-[-82px] lg:mt-0 lg:w-[608px] lg:max-w-none"
+        className="mx-auto mt-10 w-[72%] max-w-[280px] sm:mx-0 sm:w-full sm:max-w-[608px] lg:absolute lg:bottom-0 lg:right-[-82px] lg:mt-0 lg:w-[608px] lg:max-w-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: start ? 1 : 0 }}
         transition={{ delay: 0.3, duration: 0.6, ease: EASE }}
