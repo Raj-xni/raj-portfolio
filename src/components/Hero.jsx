@@ -21,7 +21,7 @@ export default function Hero({ start }) {
   return (
     <section
       id="hero"
-      className="relative mx-auto max-w-[1278px] px-6 pb-16 pt-32 sm:pb-24 sm:pt-[186px] sm:px-10 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-visible lg:pb-0 lg:pt-0"
+      className="relative mx-auto max-w-[1278px] px-6 pb-0 pt-32 sm:pb-24 sm:pt-[186px] sm:px-10 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-visible lg:pb-0 lg:pt-0"
     >
       <div className="flex flex-col items-start gap-10 lg:w-[858px]">
         {/*
@@ -114,11 +114,14 @@ export default function Hero({ start }) {
         negative right margin (matching the section's own px-6 padding)
         lets it bleed right to the actual screen edge, echoing the
         desktop version's right-edge bleed instead of sitting boxed in
-        by the page padding. `sm:` and up restore the original full-width
-        sizing untouched.
+        by the page padding. The section's own bottom padding is zeroed
+        out below `sm` too, so the divider border on the next section
+        (Projects.jsx) lands exactly on the image's bottom edge instead
+        of leaving a gap below it. `sm:` and up restore the original
+        full-width sizing and spacing untouched.
       */}
       <motion.div
-        className="ml-auto mr-[-24px] mt-8 w-[85%] max-w-[360px] sm:mx-0 sm:w-full sm:max-w-[608px] lg:absolute lg:bottom-0 lg:right-[-82px] lg:mt-0 lg:w-[608px] lg:max-w-none"
+        className="ml-auto mr-[-24px] mt-8 w-[98%] max-w-[460px] sm:mx-0 sm:w-full sm:max-w-[608px] lg:absolute lg:bottom-0 lg:right-[-82px] lg:mt-0 lg:w-[608px] lg:max-w-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: start ? 1 : 0 }}
         transition={{ delay: 0.3, duration: 0.6, ease: EASE }}
