@@ -109,16 +109,16 @@ export default function Hero({ start }) {
         it. Dropping it to bottom-0 keeps the right-edge bleed (still
         matches Figma) while keeping the whole image on-screen.
 
-        Below `sm`, the image was rendered at the full content-column
-        width (edge-to-edge against the page padding) — on a phone that
-        makes it the single largest, heaviest element on the screen.
-        Sizing it to a smaller, centered portion of the column instead
-        keeps it a supporting illustration rather than the dominant
-        shape, which also shortens the page before you reach "Projects."
-        `sm:` and up restore the original full-width sizing untouched.
+        Below `sm`, the image sits large and pinned to the right edge of
+        the section — `ml-auto` pushes it right within the flow, and the
+        negative right margin (matching the section's own px-6 padding)
+        lets it bleed right to the actual screen edge, echoing the
+        desktop version's right-edge bleed instead of sitting boxed in
+        by the page padding. `sm:` and up restore the original full-width
+        sizing untouched.
       */}
       <motion.div
-        className="mx-auto mt-10 w-[72%] max-w-[280px] sm:mx-0 sm:w-full sm:max-w-[608px] lg:absolute lg:bottom-0 lg:right-[-82px] lg:mt-0 lg:w-[608px] lg:max-w-none"
+        className="ml-auto mr-[-24px] mt-8 w-[85%] max-w-[360px] sm:mx-0 sm:w-full sm:max-w-[608px] lg:absolute lg:bottom-0 lg:right-[-82px] lg:mt-0 lg:w-[608px] lg:max-w-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: start ? 1 : 0 }}
         transition={{ delay: 0.3, duration: 0.6, ease: EASE }}
