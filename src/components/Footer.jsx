@@ -24,9 +24,16 @@ export default function Footer() {
       />
 
       <div className="relative mx-auto flex max-w-[1278px] flex-col items-center gap-[35px] text-center">
-        <span className="self-start font-logo text-[31px] text-white">RAJ SAHANI</span>
-
-        <h2 className="font-pixel text-[56px] leading-none text-white sm:text-[90px] md:text-[119px]">
+        {/*
+          `relative z-10` forces this heading onto its own compositing
+          layer, separate from the footer-saturn image behind it — see the
+          long comment in TypewriterHeadline.jsx for why that's needed:
+          without it, this dot-matrix font rendered with a cluster of
+          glyphs corrupted into overlapping dots wherever it overlapped a
+          large image in the same paint tile (a real Chromium/Skia
+          rendering bug, not a layout issue).
+        */}
+        <h2 className="relative z-10 font-pixel text-[56px] leading-none text-white sm:text-[90px] md:text-[119px]">
           LET'S TALK
         </h2>
 

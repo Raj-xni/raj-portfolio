@@ -6,11 +6,35 @@
   color-scheme: dark;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* The fixed/floating nav pill overlaps the top of whatever section an
+   anchor link scrolls to — offset the landing spot so headings don't end
+   up hidden behind it. */
+section[id],
+footer[id] {
+  scroll-margin-top: 120px;
+}
+
 html,
 body {
   background-color: #0a0a0a;
   color: #ffffff;
   font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  /* Safety net: nothing is meant to bleed past the viewport edge (the
+     hero portrait and footer "saturn" texture bleed intentionally, but
+     stay clipped to their own section), so this just guards against a
+     stray negative margin/absolute offset causing a horizontal scrollbar
+     on narrow screens. */
+  overflow-x: hidden;
 }
 
 /* Prevent background scroll while intro overlay is active */
@@ -20,15 +44,4 @@ body.intro-lock {
 
 ::selection {
   background: rgba(255, 255, 255, 0.15);
-}
-
-/* Figma sets every Bitcount Grid Single text layer's variable-font axes
-   to CRSV 0 / ELSH 0 / ELXP 0 (cursive/elastic-shape/elastic-expand off —
-   the font's plain "grid" look). Applied once here rather than repeating
-   the inline style on every .font-pixel usage across components. */
-.font-pixel {
-  font-variation-settings:
-    'CRSV' 0,
-    'ELSH' 0,
-    'ELXP' 0;
 }

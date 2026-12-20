@@ -14,9 +14,10 @@ export default {
         placeholder: '#dcdcdc',
       },
       fontFamily: {
-        // @fontsource-variable/bitcount-grid-single registers the
-        // variable font under this exact family name.
-        pixel: ['"Bitcount Grid Single Variable"', 'monospace'],
+        // @fontsource/bitcount-grid-single (the static, non-variable
+        // package — see src/main.jsx for why) registers the font under
+        // this exact family name.
+        pixel: ['"Bitcount Grid Single"', 'monospace'],
         logo: ['Audiowide', 'monospace'],
         body: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
       },
