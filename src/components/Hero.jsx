@@ -37,21 +37,17 @@ export default function Hero({ start }) {
         */}
         {/*
           Gaps below are tuned for proximity, not an even progression: the
-          headline and its supporting line belong to one idea, so they sit
-          close (lg:gap-5); the CTAs are the next distinct group, so there's
-          real separation before them (lg:gap-10); the social row is the
+          headline is its own standalone statement, so there's real
+          separation before the supporting line (lg:gap-12); that line and
+          the CTA buttons answer it directly ("here's the gist, here's what
+          to do next"), so they sit close (lg:gap-5); the social row is the
           most separate of all — a different kind of action entirely — so
-          it gets the largest gap (lg:gap-16). Tightening these three also
-          means the vertically-centered content block is shorter overall,
-          which (combined with the section's lg:pt-28 above) pushes more of
-          the resulting whitespace to read as breathing room above the
-          headline and below the social row, instead of being smeared
-          evenly between every block. Below `lg` the original, more evenly-
-          spaced values are untouched.
+          it gets the largest gap (lg:gap-16). Below `lg` the original,
+          more evenly-spaced values are untouched.
         */}
         <div className="flex w-full flex-col gap-20 [container-type:inline-size] lg:gap-16">
-          <div className="flex flex-col gap-16 lg:gap-10">
-            <div className="flex flex-col gap-12 lg:gap-5">
+          <div className="flex flex-col gap-16 lg:gap-5">
+            <div className="flex flex-col gap-12 lg:gap-12">
               <TypewriterHeadline start={start} />
               <motion.p
                 className="max-w-[624px] font-body text-[16px] leading-[1.28] tracking-[0.64px] text-white"
