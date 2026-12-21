@@ -21,7 +21,7 @@ export default function Hero({ start }) {
   return (
     <section
       id="hero"
-      className="relative mx-auto max-w-[1278px] px-6 pb-0 pt-32 sm:pb-24 sm:pt-[186px] sm:px-10 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-visible lg:pb-0 lg:pt-0"
+      className="relative mx-auto max-w-[1278px] px-6 pb-0 pt-32 sm:pb-24 sm:pt-[186px] sm:px-10 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:overflow-visible lg:pb-0 lg:pt-28"
     >
       <div className="flex flex-col items-start gap-10 lg:w-[858px]">
         {/*
@@ -35,9 +35,23 @@ export default function Hero({ start }) {
           *actual* rendered width keeps it to exactly two lines at any
           size, matching Figma 1:1 once the column reaches 858px.
         */}
-        <div className="flex w-full flex-col gap-20 [container-type:inline-size]">
-          <div className="flex flex-col gap-16">
-            <div className="flex flex-col gap-12">
+        {/*
+          Gaps below are tuned for proximity, not an even progression: the
+          headline and its supporting line belong to one idea, so they sit
+          close (lg:gap-5); the CTAs are the next distinct group, so there's
+          real separation before them (lg:gap-10); the social row is the
+          most separate of all — a different kind of action entirely — so
+          it gets the largest gap (lg:gap-16). Tightening these three also
+          means the vertically-centered content block is shorter overall,
+          which (combined with the section's lg:pt-28 above) pushes more of
+          the resulting whitespace to read as breathing room above the
+          headline and below the social row, instead of being smeared
+          evenly between every block. Below `lg` the original, more evenly-
+          spaced values are untouched.
+        */}
+        <div className="flex w-full flex-col gap-20 [container-type:inline-size] lg:gap-16">
+          <div className="flex flex-col gap-16 lg:gap-10">
+            <div className="flex flex-col gap-12 lg:gap-5">
               <TypewriterHeadline start={start} />
               <motion.p
                 className="max-w-[624px] font-body text-[16px] leading-[1.28] tracking-[0.64px] text-white"
